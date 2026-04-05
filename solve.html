@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quadratic Equation Solver</title>
+</head>
+<body>
+    <h1>Quadratic Equation Solver (ax² + bx + c = 0)</h1>
+    <script type="text/javascript">
+        // 步骤1：用prompt获取a、b、c
+        let aStr = prompt("请输入二次项系数 a (a > 0):", "1");
+        let bStr = prompt("请输入一次项系数 b:", "0");
+        let cStr = prompt("请输入常数项 c:", "0");
+
+        // 步骤2：用parseFloat转为数字
+        let a = parseFloat(aStr);
+        let b = parseFloat(bStr);
+        let c = parseFloat(cStr);
+
+        // 输入校验（题目假设a>0、delta≥0，这里做基础校验）
+        if (isNaN(a) || isNaN(b) || isNaN(c)) {
+            alert("输入错误！请输入有效的数字。");
+            console.error("输入不是有效数字：a=", a, "b=", b, "c=", c);
+        } else if (a <= 0) {
+            alert("错误！二次项系数 a 必须大于 0。");
+            console.error("a 不满足 a > 0：a =", a);
+        } else {
+            // 步骤3：计算判别式delta
+            let delta = b * b - 4 * a * c;
+
+            // 题目假设delta≥0，这里做提示
+            if (delta < 0) {
+                alert("警告：判别式 Δ < 0，无实数根（题目假设Δ≥0）");
+                console.warn("判别式 Δ < 0：delta =", delta);
+            } else {
+                // 步骤4：计算两个根x1、x2
+                let sqrtDelta = Math.sqrt(delta);
+                let x1 = (-b + sqrtDelta) / (2 * a);
+                let x2 = (-b - sqrtDelta) / (2 * a);
+
+                // 步骤5：用alert显示结果
+                let resultMsg = `一元二次方程 ${a}x² + ${b}x + ${c} = 0 的解为：\nx₁ = ${x1.toFixed(4)}\nx₂ = ${x2.toFixed(4)}`;
+                alert(resultMsg);
+
+                // 步骤6：用console.log输出结果
+                console.log("一元二次方程求解结果：");
+                console.log("系数 a =", a, ", b =", b, ", c =", c);
+                console.log("判别式 Δ =", delta);
+                console.log("根 x₁ =", x1, ", x₂ =", x2);
+            }
+        }
+    </script>
+</body>
+</html>
